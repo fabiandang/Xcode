@@ -399,7 +399,7 @@ cam=bpy.data.cameras.new('cam'); co=bpy.data.objects.new('cam',cam); C.objects.l
 if VIEW=='wide': tgt=Vector((-.4,.9,1.5)); el,az,dist,cam.lens=math.radians(38),math.radians(-47),62,86
 else: tgt=Vector((HX+.05,HY,2.0)); el,az,dist,cam.lens=math.radians(9),math.radians(-66),14,85
 co.location=tgt+Vector((math.cos(el)*math.cos(az),math.cos(el)*math.sin(az),math.sin(el)))*dist; co.rotation_euler=(tgt-co.location).to_track_quat('-Z','Y').to_euler(); cam.clip_end=300
-if VIEW!='wide': cam.dof.use_dof=True; cam.dof.focus_distance=dist-.3; cam.dof.aperture_fstop=.8
+if VIEW!='wide': cam.clip_start=dist-4; cam.dof.use_dof=True; cam.dof.focus_distance=dist-.3; cam.dof.aperture_fstop=.8
 S.render.engine='CYCLES'; cy_=S.cycles; cy_.device='CPU'; cy_.samples=SPP; cy_.use_adaptive_sampling=True; cy_.adaptive_threshold=.02; cy_.use_denoising=True; cy_.denoiser='OPENIMAGEDENOISE'
 cy_.max_bounces=5; cy_.sample_clamp_indirect=6; cy_.caustics_reflective=False; cy_.caustics_refractive=False
 S.render.resolution_x=RES; S.render.resolution_y=RES if VIEW=='wide' else int(RES*1.25); S.render.image_settings.file_format='OPEN_EXR'; S.render.image_settings.color_depth='16'; S.render.filepath=OUT
